@@ -1,0 +1,81 @@
+{
+ "best": "Logistic Regression (text)",
+ "metrics": {
+  "Passive-Aggressive (text)": {
+   "accuracy": 0.932,
+   "precision": 0.9387,
+   "recall": 0.9365,
+   "f1": 0.9376,
+   "auc": 0.9519
+  },
+  "Logistic Regression (text)": {
+   "accuracy": 0.9499,
+   "precision": 0.9573,
+   "recall": 0.9506,
+   "f1": 0.954,
+   "auc": 0.9596
+  },
+  "Logistic Regression (style only)": {
+   "accuracy": 0.8537,
+   "precision": 0.967,
+   "recall": 0.7576,
+   "f1": 0.8496,
+   "auc": 0.9174
+  },
+  "Logistic Regression (text + style)": {
+   "accuracy": 0.9499,
+   "precision": 0.9573,
+   "recall": 0.9506,
+   "f1": 0.954,
+   "auc": 0.9562
+  }
+ },
+ "n": 3894,
+ "fake_share": 0.546,
+ "errors": [
+  {
+   "text": "Just in: The Gautrain Management Agency announced a revised timetable for the long weekend, effective from Friday.",
+   "label": "fake"
+  },
+  {
+   "text": "Group admin says: The Department of Basic Education published the examination timetable, and schools were reminded to confirm venues with districts.",
+   "label": "fake"
+  },
+  {
+   "text": "The South African Weather Service issued a yellow level 4 warning for disruptive rain in parts of KwaZulu-Natal. Seen in a community group.",
+   "label": "fake"
+  },
+  {
+   "text": "Please read: Sources say the repo rate will be cut by a full three percent next week, the Reserve Bank has not responded to questions.",
+   "label": "real"
+  },
+  {
+   "text": "The Gautrain Management Agency announced a revised timetable for the long weekend, effective from Friday.",
+   "label": "fake"
+  }
+ ],
+ "fake_words": [
+  "is",
+  "your",
+  "it",
+  "you",
+  "claim",
+  "will",
+  "who",
+  "all",
+  "now",
+  "number"
+ ],
+ "real_words": [
+  "its",
+  "the",
+  "city",
+  "the city",
+  "00",
+  "said",
+  "south",
+  "service",
+  "weather",
+  "weather service"
+ ]
+}

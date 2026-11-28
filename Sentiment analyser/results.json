@@ -1,0 +1,58 @@
+{
+ "best_model": "Linear SVM",
+ "cv": {
+  "Naive Bayes": [
+   0.8133,
+   0.0273
+  ],
+  "Linear SVM": [
+   0.894,
+   0.0172
+  ],
+  "Logistic Regression": [
+   0.8763,
+   0.0189
+  ]
+ },
+ "test_accuracy": 0.905,
+ "test_macro_f1": 0.9012,
+ "f1_no_slang": 0.8164,
+ "per_class_f1": {
+  "negative": 0.92,
+  "neutral": 0.867,
+  "positive": 0.917
+ },
+ "top_words": {
+  "negative": [
+   "hayibo",
+   "sies",
+   "nonsense",
+   "haibo",
+   "eish",
+   "yoh",
+   "man",
+   "again"
+  ],
+  "neutral": [
+   "fyi",
+   "ja",
+   "now",
+   "sharing",
+   "noted",
+   "so heard",
+   "heard",
+   "now now"
+  ],
+  "positive": [
+   "yebo",
+   "ayoba",
+   "heita",
+   "love",
+   "sharp",
+   "nice",
+   "nee nice",
+   "lekker"
+  ]
+ },
+ "n_rows": 3000
+}
