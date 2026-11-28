@@ -2,7 +2,6 @@
 
 An interactive web app that scores the default risk of a South African household loan application and checks it against a simple affordability rule. A Random Forest classifier trained on 5,000 synthetic South African households powers the risk score, and a Streamlit front end lets you change income, expenses, credit score and loan terms and see the result update live.
 
-**Live demo:** `<add your Streamlit link here>`
 **Built by:** Zamokuhle Zwane
 
 <!-- Add a screenshot of the running app here: ![App screenshot](assets/app_screenshot.png) -->
