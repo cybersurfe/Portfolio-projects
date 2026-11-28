@@ -27,7 +27,7 @@ I'm also doing this to be employable (no shame, lol). This project lets me show 
 | **Style-only model** (no words, just shouting, links, "forward this") | F1 0.850, precision 0.967, recall 0.758 |
 | **Dataset** | 3,894 unique synthetic messages (55% fake) |
 
-## ⚠️ The honest bit about the data
+## The honest bit about the data
 
 I didn't scrape anyone's WhatsApp (privacy, POPIA, and honestly, ethics), and there isn't a public labelled South African WhatsApp dataset I could use. So **I wrote a generator** that builds messages from templates and fills in local details (SASSA, Eskom, Tshwane, Mamelodi, provinces, shortened links, etc.).
 
