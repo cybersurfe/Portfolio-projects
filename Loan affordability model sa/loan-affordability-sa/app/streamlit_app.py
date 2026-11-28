@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import joblib
+from pathlib import Path
 import plotly.graph_objects as go
 import plotly.express as px
 from plotly.subplots import make_subplots
@@ -19,12 +20,12 @@ st.markdown("""
     <style>
     /* Main container styling */
     .main {
-        background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+        background: linear-gradient(135deg, #f5f0fa 0%, #e8dff5 100%);
     }
     
     /* Header styling */
     .main-header {
-        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        background: linear-gradient(135deg, #7f46c5 0%, #a78bca 100%);
         padding: 2rem;
         border-radius: 10px;
         margin-bottom: 2rem;
@@ -40,7 +41,7 @@ st.markdown("""
     }
     
     .subtitle {
-        color: #e0e7ff;
+        color: #f5f0fa;
         font-size: 1.1rem;
         text-align: center;
         margin-top: 0.5rem;
@@ -53,18 +54,18 @@ st.markdown("""
         border-radius: 8px;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
         margin-bottom: 1rem;
-        border-left: 4px solid #2a5298;
+        border-left: 4px solid #a78bca;
     }
     
     .metric-value {
         font-size: 1.8rem;
         font-weight: 700;
-        color: #1e3c72;
+        color: #7f46c5;
         margin: 0.5rem 0;
     }
     
     .metric-label {
-        color: #64748b;
+        color: #7d6b94;
         font-size: 0.9rem;
         text-transform: uppercase;
         letter-spacing: 0.5px;
@@ -124,26 +125,26 @@ st.markdown("""
     
     /* Factor list styling */
     .factor-item {
-        background: #f8fafc;
+        background: #f5f0fa;
         padding: 1rem;
         margin: 0.5rem 0;
         border-radius: 6px;
-        border-left: 3px solid #2a5298;
+        border-left: 3px solid #a78bca;
     }
     
     .factor-label {
         font-weight: 600;
-        color: #334155;
+        color: #4a4a4a;
     }
     
     .factor-value {
-        color: #64748b;
+        color: #7d6b94;
         float: right;
     }
     
     /* Button styling */
     .stDownloadButton button {
-        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        background: linear-gradient(135deg, #7f46c5 0%, #a78bca 100%);
         color: white;
         border: none;
         padding: 0.75rem 2rem;
@@ -153,7 +154,7 @@ st.markdown("""
     }
     
     .stDownloadButton button:hover {
-        background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+        background: linear-gradient(135deg, #a78bca 0%, #7f46c5 100%);
     }
     
     /* Input section */
@@ -167,15 +168,15 @@ st.markdown("""
     
     /* Section headers */
     h2 {
-        color: #1e3c72;
+        color: #7d6b94;
         font-weight: 700;
-        border-bottom: 2px solid #2a5298;
+        border-bottom: 2px solid #a78bca;
         padding-bottom: 0.5rem;
         margin-top: 2rem;
     }
     
     h3 {
-        color: #334155;
+        color: #4a4a4a;
         font-weight: 600;
     }
     </style>
@@ -183,7 +184,7 @@ st.markdown("""
 
 @st.cache_resource
 def load_model():
-    model = joblib.load("../src/risk_model_rf.pkl")
+    model = joblib.load(Path(__file__).parent / "models" / "risk_model_rf.pkl")
     return model
 
 model = load_model()
@@ -310,8 +311,8 @@ st.markdown(f"""
     <div class="risk-container">
         <h3>Risk Classification</h3>
         <div class="risk-score {risk_class}">{risk_prob_display:.1%}</div>
-        <div style="font-size: 1.5rem; font-weight: 600; color: #64748b;">{risk_text}</div>
-        <p style="margin-top: 1rem; color: #475569;">{recommendation}</p>
+        <div style="font-size: 1.5rem; font-weight: 600; color: #7d6b94;">{risk_text}</div>
+        <p style="margin-top: 1rem; color: #4a4a4a;">{recommendation}</p>
     </div>
 """, unsafe_allow_html=True)
 
@@ -368,13 +369,13 @@ with col1:
         labels=df_income['Category'],
         values=df_income['Amount'],
         hole=0.4,
-        marker=dict(colors=['#2a5298', '#f59e0b', '#16a34a' if expense_coverage >= 0 else '#dc2626']),
+        marker=dict(colors=['#c8b6e2', '#7f46c5', '#16a34a' if expense_coverage >= 0 else '#dc2626']),
         textinfo='label+percent',
         textfont=dict(size=14)
     )])
     
     fig_income.update_layout(
-        title=dict(text=f"Monthly Income Allocation (R {monthly_income:,.0f})", font=dict(size=18, color='#1e3c72')),
+        title=dict(text=f"Monthly Income Allocation (R {monthly_income:,.0f})", font=dict(size=18, color='#7d6b94')),
         height=400,
         showlegend=True,
         paper_bgcolor='rgba(0,0,0,0)',
@@ -390,18 +391,18 @@ with col2:
 
     st.markdown(f"""
         <div style="text-align: center; margin-top: 2rem; margin-bottom: 1.5rem;">
-            <div style="color: #64748b; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Principal Amount</div>
-            <div style="color: #1e3c72; font-size: 2rem; font-weight: 700; margin-top: 0.5rem;">R {loan_amount:,.0f}</div>
+            <div style="color: #7d6b94; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Principal Amount</div>
+            <div style="color: #7f46c5; font-size: 2rem; font-weight: 700; margin-top: 0.5rem;">R {loan_amount:,.0f}</div>
         </div>
         
         <div style="text-align: center; margin-bottom: 1.5rem;">
-            <div style="color: #64748b; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Total Interest</div>
-            <div style="color: #f59e0b; font-size: 2rem; font-weight: 700; margin-top: 0.5rem;">R {total_interest:,.0f}</div>
+            <div style="color: #7d6b94; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Total Interest</div>
+            <div style="color: #a78bca; font-size: 2rem; font-weight: 700; margin-top: 0.5rem;">R {total_interest:,.0f}</div>
         </div>
         
         <div style="text-align: center;">
-            <div style="color: #64748b; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Total Repayment</div>
-            <div style="color: #2a5298; font-size: 2rem; font-weight: 700; margin-top: 0.5rem;">R {total_paid:,.0f}</div>
+            <div style="color: #7d6b94; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Total Repayment</div>
+            <div style="color: #a78bca; font-size: 2rem; font-weight: 700; margin-top: 0.5rem;">R {total_paid:,.0f}</div>
         </div>
         
         </div>
@@ -465,7 +466,7 @@ with st.sidebar:
 
 st.markdown("---")
 st.markdown("""
-    <div style="text-align: center; color: #64748b; font-size: 0.9rem;">
+    <div style="text-align: center; color: #7d6b94; font-size: 0.9rem;">
         <p>This assessment is provided for informational purposes only 
 and does not constitute financial advice. Consult with a qualified 
 financial advisor before making lending decisions.</p>
